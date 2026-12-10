@@ -1,0 +1,56 @@
+# ============================================================
+# .gitattributes — как git обращается с разными типами файлов
+# ============================================================
+
+# Текстовые файлы: git хранит и выдаёт их с переводом строки LF (как в Linux/macOS).
+# Unity сама пишет сцены, префабы и настройки с LF, поэтому так нет лишних
+# преобразований и предупреждений «LF will be replaced by CRLF» на Windows.
+* text=auto eol=lf
+
+# Код и текстовые ассеты Unity (сцены, префабы, материалы в режиме Force Text)
+# — обычный текст, git показывает по ним понятный diff.
+*.cs       text diff=csharp
+*.shader   text
+*.json     text
+*.md       text
+*.unity    text
+*.prefab   text
+*.mat      text
+*.anim     text
+*.controller text
+*.asset    text
+*.meta     text
+
+# ------------------------------------------------------------
+# Большие бинарные файлы — через Git LFS.
+# В самом репозитории остаётся лёгкая ссылка, а файл хранится отдельно.
+# Так история не раздувается при каждом изменении текстуры или модели.
+# ------------------------------------------------------------
+
+# Изображения и текстуры
+*.png  filter=lfs diff=lfs merge=lfs -text
+*.jpg  filter=lfs diff=lfs merge=lfs -text
+*.jpeg filter=lfs diff=lfs merge=lfs -text
+*.tga  filter=lfs diff=lfs merge=lfs -text
+*.psd  filter=lfs diff=lfs merge=lfs -text
+*.tif  filter=lfs diff=lfs merge=lfs -text
+*.tiff filter=lfs diff=lfs merge=lfs -text
+*.exr  filter=lfs diff=lfs merge=lfs -text
+*.hdr  filter=lfs diff=lfs merge=lfs -text
+
+# 3D-модели
+*.fbx   filter=lfs diff=lfs merge=lfs -text
+*.obj   filter=lfs diff=lfs merge=lfs -text
+*.blend filter=lfs diff=lfs merge=lfs -text
+
+# Звук
+*.wav filter=lfs diff=lfs merge=lfs -text
+*.mp3 filter=lfs diff=lfs merge=lfs -text
+*.ogg filter=lfs diff=lfs merge=lfs -text
+*.aif filter=lfs diff=lfs merge=lfs -text
+
+# Шрифты и видео
+*.ttf filter=lfs diff=lfs merge=lfs -text
+*.otf filter=lfs diff=lfs merge=lfs -text
+*.mp4 filter=lfs diff=lfs merge=lfs -text
+*.mov filter=lfs diff=lfs merge=lfs -text
